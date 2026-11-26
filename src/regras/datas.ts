@@ -114,6 +114,18 @@ export function formatarExtenso(data: DataISO): string {
   return `${DIAS_LONGOS[diaDaSemana(data)]}, ${d} de ${MESES[m - 1]}`;
 }
 
+/** "Quinta-feira, 26 de novembro" (com inicial maiúscula, para começo de frase) */
+export function formatarExtensoMaiuscula(data: DataISO): string {
+  const t = formatarExtenso(data);
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/** "26 de novembro" */
+export function formatarDiaDoMes(data: DataISO): string {
+  const [, m, d] = partes(data);
+  return `${d} de ${MESES[m - 1]}`;
+}
+
 export function nomeDiaCurto(data: DataISO): string {
   return DIAS_CURTOS[diaDaSemana(data)]!;
 }
