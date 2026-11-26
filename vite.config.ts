@@ -8,6 +8,8 @@ import preact from '@preact/preset-vite';
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [preact()],
+  // O Firebase fica num arquivo separado, baixado só no modo nuvem.
+  build: { chunkSizeWarningLimit: 800 },
   test: {
     include: ['src/**/*.test.ts'],
   },

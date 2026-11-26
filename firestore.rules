@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Regras de segurança do Firestore para o Painel de Revisões.
+// Cada pessoa logada só pode ler e gravar dentro de usuarios/{o próprio uid}.
+// Cole este conteúdo em: Console do Firebase > Firestore Database > Regras > Publicar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /usuarios/{uid}/{documento=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
